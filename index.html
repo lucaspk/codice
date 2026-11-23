@@ -3,18 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="O Códice — ensaios breves e reflexões para leitura contemplativa, um por vez." />
+  <meta property="og:title" content="O CÓDICE" />
+  <meta property="og:description" content="Ensaios breves — um por vez." />
+  <meta property="og:type" content="website" />
   <title>O CÓDICE</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital@0;1&display=swap');
 
     :root {
       --background: oklch(0.145 0 0);
       --foreground: oklch(0.985 0 0);
       --sidebar: oklch(0.205 0 0);
       --muted: oklch(0.269 0 0);
-      --muted-foreground: #717182;
+      --muted-foreground: #9a9ab0;
       --border: rgba(255, 255, 255, 0.1);
       --nav-width: 280px;
+      --read-font-size: 1.5rem;
+      --read-line-height: 1.8;
+      --read-line-gap: 10px;
+      --read-max-width: 40rem;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -28,51 +36,106 @@
       display: flex;
     }
 
-    /* --- COVER PAGE --- */
+    body.reading-focus {
+      --background: oklch(0.11 0 0);
+      background-color: var(--background);
+    }
+
+    /* --- COVER --- */
     #cover {
       position: fixed;
       inset: 0;
       z-index: 2000;
+      min-height: 100vh;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       background: #000;
       transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1);
     }
 
-    #cover.hidden { transform: translateY(-100%); pointer-events: none; }
-
-    .cover-img {
-      position: absolute;
-      inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      opacity: 0.4;
+    #cover.hidden {
+      transform: translateY(-100%);
+      pointer-events: none;
     }
 
-    .cover-content { position: relative; text-align: center; z-index: 1; }
-    .cover-content h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(3rem, 10vw, 6rem);
-      letter-spacing: 15px;
-      margin-bottom: 30px;
-      text-transform: uppercase;
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+      padding: 24px;
     }
 
-    .btn-read {
-      padding: 18px 50px;
+    .cover-title {
+      width: min(92vw, 700px);
+      height: auto;
+    }
+
+    .title-base,
+    .title-mask {
+      font-family: "Cinzel", serif;
+      font-size: 86px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .title-base { fill: rgba(255, 255, 255, 0.28); }
+    .title-mask { fill: #fff; }
+
+    .cover-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 22rem;
+      line-height: 1.5;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn-read,
+    .btn-continue {
       background: transparent;
-      border: 1px solid white;
-      color: white;
-      font-family: 'Inter', sans-serif;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      padding: 16px 44px;
+      font-family: "Libre Baskerville", serif;
+      font-size: 14px;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      letter-spacing: 4px;
       cursor: pointer;
-      transition: 0.4s;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
-    .btn-read:hover { background: white; color: black; }
+    .btn-read:hover,
+    .btn-continue:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-continue {
+      letter-spacing: 0.12em;
+      font-size: 13px;
+      text-transform: none;
+      border-color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-continue[hidden] { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #cover { transition: none; }
+      #cover.hidden { transform: none; opacity: 0; visibility: hidden; }
+    }
 
     /* --- SIDEBAR --- */
     nav {
@@ -87,61 +150,8 @@
       transform: translateX(0);
     }
 
-#cover {
-  min-height: 100vh;
-  background: #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cover-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-}
-
-.cover-title {
-  width: min(92vw, 700px);
-  height: auto;
-  overflow: visible;
-}
-
-.title-base,
-.title-mask {
-  font-family: "Cinzel", serif;
-  font-size: 86px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.title-base {
-  fill: rgba(255, 255, 255, 0.28);
-}
-
-.title-mask {
-  fill: #fff;
-}
-
-.btn-read {
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  padding: 16px 44px;
-  font-family: "Libre Baskerville", serif;
-  font-size: 14px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.btn-read:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
     body:not(.book-open) nav { transform: translateX(-100%); }
+    body.reading-focus.book-open nav { transform: translateX(-100%); pointer-events: none; }
     nav.collapsed { width: 60px; }
 
     .nav-top {
@@ -151,18 +161,92 @@
       justify-content: space-between;
       height: 80px;
       border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
-    .nav-logo { font-family: 'Cinzel', serif; letter-spacing: 2px; }
+    .nav-logo { font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 0.9rem; }
     nav.collapsed .nav-logo { display: none; }
 
     .toggle-btn {
-      background: transparent; border: none; color: white; cursor: pointer;
-      display: flex; flex-direction: column; gap: 4px;
+      background: transparent;
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px;
+      outline: none;
+      border-radius: 6px;
     }
+
+    .toggle-btn:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.35);
+      outline-offset: 2px;
+    }
+
     .toggle-btn span { width: 20px; height: 2px; background: currentColor; }
 
-    .nav-links { flex: 1; overflow-y: auto; padding: 10px 0; }
+    .nav-close-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--foreground);
+      font-size: 1.75rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .nav-close-btn:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.35);
+      outline-offset: 2px;
+    }
+
+    .nav-search-wrap {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    nav.collapsed .nav-search-wrap { display: none; }
+
+    .nav-search {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--foreground);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+    }
+
+    .nav-search::placeholder { color: var(--muted-foreground); }
+    .nav-search:focus {
+      outline: 2px solid rgba(255, 255, 255, 0.2);
+      outline-offset: 1px;
+    }
+
+    .nav-links {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 0;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .nav-links::-webkit-scrollbar { width: 4px; }
+    .nav-links::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+    }
+
     .nav-item {
       padding: 16px 20px;
       cursor: pointer;
@@ -171,35 +255,132 @@
       display: flex;
       align-items: center;
       gap: 20px;
-      transition: 0.3s;
+      transition: color 0.2s, background 0.2s;
     }
+
+    .nav-item:hover { color: var(--foreground); }
     .nav-item.active { color: var(--foreground); background: var(--muted); }
+    .nav-item[hidden] { display: none; }
     nav.collapsed .nav-item span:last-child { display: none; }
 
-    /* --- CONTENT AREA --- */
-    main { flex: 1; display: flex; overflow: hidden; position: relative; }
+  /* --- MAIN --- */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .read-progress {
+      height: 2px;
+      background: var(--border);
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    body.book-open .read-progress { opacity: 1; }
+
+    .read-progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: rgba(255, 255, 255, 0.55);
+      transition: width 0.4s ease;
+    }
+
+    .read-progress-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .reading-toolbar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1300;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(12, 12, 14, 0.92);
+      width: max-content;
+      max-width: calc(100vw - 32px);
+    }
+
+    body.book-open .reading-toolbar { display: flex; }
+
+    @media (min-width: 1025px) {
+      body.reading-focus .reading-toolbar { top: 12px; }
+    }
+
+    .tool-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .tool-btn:hover { color: var(--foreground); border-color: var(--border); }
+    .tool-btn.active {
+      color: var(--foreground);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tool-btn:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.35);
+      outline-offset: 2px;
+    }
 
     .mobile-nav-btn {
       position: fixed;
       top: 16px;
       left: 16px;
-      z-index: 1300;
+      z-index: 1050;
       width: 44px;
       height: 44px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(12, 12, 14, 0.92);
       color: var(--foreground);
-      backdrop-filter: blur(8px);
       cursor: pointer;
       display: none;
       align-items: center;
       justify-content: center;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
     }
+
+    body.reading-focus .mobile-nav-btn { display: none !important; }
+
+    .mobile-nav-btn:focus:not(:focus-visible) { outline: none; }
 
     .mobile-nav-btn:focus-visible {
       outline: 2px solid rgba(255, 255, 255, 0.35);
       outline-offset: 2px;
+    }
+
+    .mobile-nav-btn:active {
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .mobile-nav-btn .bars {
@@ -230,50 +411,130 @@
       pointer-events: auto;
     }
 
-    .two-fold { flex: 1; display: flex; width: 100%; transition: opacity 0.5s ease; }
+    .two-fold {
+      flex: 1;
+      display: flex;
+      width: 100%;
+      min-height: 0;
+      transition: opacity 0.5s ease;
+    }
+
     .two-fold.changing { opacity: 0; }
+
+    body.reading-focus .two-fold {
+      flex-direction: column;
+      overflow-y: auto;
+    }
 
     .fold-title {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 0 10%;
+      padding: 0 8%;
       border-right: 1px solid var(--border);
+      transition: flex 0.4s ease, padding 0.4s ease, min-height 0.4s ease;
     }
 
-    .fold-title h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.1; }
+    body.reading-focus .fold-title {
+      flex: 0 0 auto;
+      min-height: 0;
+      padding: 72px 24px 20px;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      text-align: center;
+    }
+
+    .chapter-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      margin-bottom: 16px;
+    }
+
+    .fold-title h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.1;
+    }
+
+    body.reading-focus .fold-title h1 {
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+    }
 
     .fold-text {
       flex: 1.2;
       overflow-y: auto;
-      padding: 15vh 10% 10vh 8%;
+      padding: 12vh 6% 8vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    body.reading-focus .fold-text {
+      flex: 1;
+      padding: 48px 24px 64px;
+      overflow-y: visible;
     }
 
     .fold-text::-webkit-scrollbar { width: 3px; }
     .fold-text::-webkit-scrollbar-thumb { background: var(--border); }
 
-    .poem-line {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      line-height: 1.8;
-      margin-bottom: 10px;
-      white-space: pre-wrap;
-      opacity: 0;
-      transform: translateY(15px);
-      animation: fadeInUp 0.7s forwards;
+    .reading-column {
+      width: 100%;
+      max-width: var(--read-max-width);
     }
 
-    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+    #content-body.body-reveal {
+      animation: bodyFadeIn 0.45s ease forwards;
+    }
 
-    /* --- FOOTER NAVIGATION BUTTONS --- */
+    @keyframes bodyFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .poem-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: var(--read-font-size);
+      line-height: var(--read-line-height);
+      margin-bottom: var(--read-line-gap);
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      opacity: 1;
+    }
+
+    body.line-stagger .poem-line {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeInUp 0.55s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .two-fold { transition: none; }
+      #content-body.body-reveal { animation: none; }
+      body.line-stagger .poem-line {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
     .content-footer {
       margin-top: 80px;
       padding-top: 40px;
       border-top: 1px solid var(--border);
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .footer-btn {
@@ -289,124 +550,155 @@
       transition: 0.3s;
     }
 
-    .footer-btn:hover { border-color: white; color: white; }
+    .footer-btn:hover:not(:disabled) { border-color: white; color: white; }
     .footer-btn:disabled { opacity: 0.2; cursor: default; }
 
+    .footer-btn.footer-btn--random {
+      letter-spacing: 0.15em;
+    }
+
     @media (max-width: 1024px) {
-      nav { position: fixed; height: 100%; transform: translateX(-100%); }
+      nav {
+        position: fixed;
+        height: 100%;
+        transform: translateX(-100%);
+      }
+
       body.book-open nav.open { transform: translateX(0); width: 280px; }
+      body.reading-focus.book-open nav.open { transform: translateX(-100%); }
+
+      nav .toggle-btn { display: none; }
+      .nav-close-btn { display: flex; }
+
       .mobile-nav-btn { display: flex; }
+
+      nav.open ~ #nav-overlay ~ main .mobile-nav-btn,
+      nav.open ~ main .mobile-nav-btn {
+        visibility: hidden;
+        pointer-events: none;
+      }
       .two-fold { flex-direction: column; overflow-y: auto; }
-      .fold-title { min-height: 40vh; padding: 60px 30px; }
-      .fold-text { padding: 40px 30px; overflow-y: visible; }
+      .fold-title {
+        min-height: 32vh;
+        padding: 60px 30px 40px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .fold-text { padding: 40px 20px; overflow-y: visible; }
+
+      .reading-toolbar {
+        top: auto !important;
+        bottom: 16px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      body.book-open .fold-text {
+        padding-bottom: 100px;
+      }
+
+      body.reading-focus .fold-title {
+        padding-top: 48px;
+        min-height: auto;
+      }
     }
   </style>
 </head>
 <body>
 
- <section id="cover">
-  <div class="cover-content">
-    <svg class="cover-title" viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg" aria-label="O Códice">
-      <defs>
-        <linearGradient id="waveFill" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
-          <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88" />
-        </linearGradient>
+  <section id="cover">
+    <div class="cover-content">
+      <svg class="cover-title" viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg" aria-label="O Códice">
+        <defs>
+          <linearGradient id="waveFill" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88" />
+          </linearGradient>
+          <mask id="text-mask">
+            <rect width="100%" height="100%" fill="black"></rect>
+            <text x="350" y="108" text-anchor="middle" class="title-mask">O CÓDICE</text>
+          </mask>
+          <pattern id="moving-wave" patternUnits="userSpaceOnUse" x="0" y="0" width="360" height="180">
+            <path
+              d="M -180 88 Q -135 68 -90 88 T 0 88 T 90 88 T 180 88 T 270 88 T 360 88 V 180 H -180 Z"
+              fill="url(#waveFill)">
+              <animateTransform attributeName="transform" type="translate" from="0 0" to="180 0" dur="3s" repeatCount="indefinite" />
+            </path>
+          </pattern>
+        </defs>
+        <text x="350" y="108" text-anchor="middle" class="title-base">O CÓDICE</text>
+        <rect x="0" y="0" width="700" height="180" fill="url(#moving-wave)" mask="url(#text-mask)" />
+      </svg>
 
-        <mask id="text-mask">
-          <rect width="100%" height="100%" fill="black"></rect>
-          <text x="350" y="108" text-anchor="middle" class="title-mask">
-            O CÓDICE
-          </text>
-        </mask>
+      <p class="cover-tagline">Ensaios breves — um por vez.</p>
 
-        <pattern
-          id="moving-wave"
-          patternUnits="userSpaceOnUse"
-          x="0"
-          y="0"
-          width="360"
-          height="180"
-        >
-          <path
-            d="M -180 88
-               Q -135 68 -90 88
-               T 0 88
-               T 90 88
-               T 180 88
-               T 270 88
-               T 360 88
-               V 180
-               H -180
-               Z"
-            fill="url(#waveFill)"
-          >
-            <animateTransform
-              attributeName="transform"
-              type="translate"
-              from="0 0"
-              to="180 0"
-              dur="3s"
-              repeatCount="indefinite"
-            />
-          </path>
-        </pattern>
-      </defs>
+      <div class="cover-actions">
+        <button type="button" class="btn-read" id="btn-start">Começar leitura</button>
+        <button type="button" class="btn-continue" id="btn-continue" hidden>Continuar leitura</button>
+      </div>
+    </div>
+  </section>
 
-      <!-- texto base -->
-      <text x="350" y="108" text-anchor="middle" class="title-base">
-        O CÓDICE
-      </text>
-
-      <!-- área animada alta -->
-      <rect
-        x="0"
-        y="0"
-        width="700"
-        height="180"
-        fill="url(#moving-wave)"
-        mask="url(#text-mask)"
-      />
-    </svg>
-
-    <button class="btn-read" onclick="openBook()">Começar Leitura</button>
-  </div>
-</section>
-
-  <nav id="sidebar">
+  <nav id="sidebar" aria-label="Índice de ensaios">
     <div class="nav-top">
       <div class="nav-logo">O CÓDICE</div>
-      <button class="toggle-btn" onclick="toggleNav()">
+      <button type="button" class="toggle-btn" aria-label="Alternar índice" onclick="toggleNav()">
         <span></span><span></span><span></span>
       </button>
+      <button type="button" class="nav-close-btn" aria-label="Fechar índice" onclick="closeMobileNav()">×</button>
     </div>
-    <div class="nav-links" id="nav-list"></div>
+    <div class="nav-search-wrap">
+      <input type="search" class="nav-search" id="nav-search" placeholder="Filtrar ensaios…" autocomplete="off" aria-label="Filtrar ensaios" />
+    </div>
+    <div class="nav-links" id="nav-list" role="list"></div>
   </nav>
 
-  <div id="nav-overlay" class="nav-overlay" onclick="closeMobileNav()"></div>
+  <div id="nav-overlay" class="nav-overlay" onclick="closeMobileNav()" aria-hidden="true"></div>
 
   <main id="main-content">
-    <button id="mobile-nav-btn" class="mobile-nav-btn" type="button" aria-label="Abrir menu" onclick="openMobileNav()">
+    <div class="read-progress" aria-hidden="true">
+      <span id="read-progress-bar"></span>
+      <span class="read-progress-label" id="read-progress-label"></span>
+    </div>
+
+    <div class="reading-toolbar" id="reading-toolbar" aria-label="Preferências de leitura">
+      <button type="button" class="tool-btn" id="btn-font-down" title="Diminuir texto" aria-label="Diminuir texto">A−</button>
+      <button type="button" class="tool-btn" id="btn-font-up" title="Aumentar texto" aria-label="Aumentar texto">A+</button>
+      <button type="button" class="tool-btn" id="btn-spacing" title="Espaçamento entre linhas" aria-label="Espaçamento entre linhas">Esp</button>
+      <button type="button" class="tool-btn" id="btn-stagger" title="Revelar linha a linha" aria-label="Revelar linha a linha">Linhas</button>
+      <button type="button" class="tool-btn" id="btn-focus" title="Modo foco" aria-label="Modo foco">Foco</button>
+    </div>
+
+    <button id="mobile-nav-btn" class="mobile-nav-btn" type="button" aria-label="Abrir índice" aria-expanded="false" aria-controls="sidebar" onclick="toggleMobileNav()">
       <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
+
     <div class="two-fold" id="content-fold">
-      <section class="fold-title">
+      <section class="fold-title" id="fold-title" aria-labelledby="main-title">
         <div class="chapter-meta" id="chapter-label">Ensaio 01</div>
-        <h1 id="main-title">Carregando...</h1>
+        <h1 id="main-title">—</h1>
       </section>
       <section class="fold-text" id="scroll-area">
-        <div id="content-body"></div>
-        
-        <div class="content-footer">
-          <button id="prev-btn" class="footer-btn" onclick="navigate(-1)">← Anterior</button>
-          <button id="next-btn" class="footer-btn" onclick="navigate(1)">Próximo →</button>
+        <div class="reading-column">
+          <div id="content-body"></div>
+          <footer class="content-footer">
+            <button type="button" id="prev-btn" class="footer-btn" onclick="navigate(-1)">← Anterior</button>
+            <button type="button" id="random-btn" class="footer-btn footer-btn--random" onclick="navigateRandom()">Aleatório</button>
+            <button type="button" id="next-btn" class="footer-btn" onclick="navigate(1)">Próximo →</button>
+          </footer>
         </div>
       </section>
     </div>
   </main>
 
   <script>
+    const STORAGE_KEY = 'codice-reading-prefs';
+    const LAST_INDEX_KEY = 'codice-last-index';
+
     const library = [
       { title: "Momento", body: "Ontem já morreu.\nQue o ontem enterre seus defuntos.\nNão precisa de velório. Nem de caixão. Nem de vela. Nem de extremulsão.\nPassado precisa de enterro.\nUm enterro basta.\n\nE o futuro?\nAinda não existe.\nAinda não.\nEle vai cuidar de si quando for o momento.\n\nAos dias bastam seus próprios males.\nAo dia basta a maldição de pertencer ao presente.\nAo dia basta a maldição de existir.\n\nPresente é o único que existe.\nPor ser o único que existe é o único que importa.\nSó o que existe importa.\nO que não existe não importa.\nO passado não existe. O futuro não existe.\n\nSó no presente posso agir.\nAgir.\nEis a inteligência verdadeira.\nFala sem dizer uma única palavra.\nNão há necessidade de palavras quando se tem ação.\n\nO silêncio não comete erros.\nPosso ser quem quiser.\nOntem? Amanhã? Hoje?\nAgora." },
       { title: "Convidado", body: "Angústia.\nA angústia.\nDizem: angústia de ter e tédio de possuir.\nComo um pêndulo.\nAngústia. Tédio. Angústia. Tédio.\nOscila.\nMovimento.\nOnde há movimento, há vida.\nNão dessa vez.\nNão há vida no movimento da angústia.\nHá apenas movimento. \nMovimento sem vida.\nMovimento desprezível.\nInsignificante.\nNão merece atenção.\nNão merece plateia.\nMerece um brinde de copo vazio.\nUm copo vazio cheio de indiferença.\nA angústia merece isso. O vazio merece isso. A apatia merece isso.\nMerecem todos a indiferença.\nViver anônima.\nFora dos holofotes.\nDesprezada e ignorada.\nComo uma convidada indesejada.\nSempre tem um penetra.\nA festa continua." },
@@ -447,38 +739,107 @@
       { title: "Limiar", body: "Toc toc toc.\n\"Ah, você. Não é aqui.\"\nToc toc toc.\nPorta abre.\n\"Você?\"\nFecha a porta.\nToc toc toc.\nContato visual.\nFecha a porta.\nToc toc toc.\nToc toc toc.\nNinguém?\nToc toc toc.\nGargalhadas.\nConversas.\nToc toc toc.\nToc…"}
     ];
 
+    const SPACING_PRESETS = [
+      { gap: 8, lh: 1.65, label: 'compacto' },
+      { gap: 10, lh: 1.8, label: 'normal' },
+      { gap: 16, lh: 1.95, label: 'amplo' },
+    ];
+
+    const slugMap = library.map((item) => slugify(item.title));
     let currentIndex = 0;
+    let readingPrefs = loadReadingPrefs();
+
+    function slugify(title) {
+      return title
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
+    function loadReadingPrefs() {
+      const defaults = {
+        fontScale: 1,
+        spacingIndex: 1,
+        lineStagger: false,
+        focusMode: false,
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        return { ...defaults, ...JSON.parse(raw) };
+      } catch {
+        return defaults;
+      }
+    }
+
+    function saveReadingPrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(readingPrefs));
+      } catch { /* ignore */ }
+    }
+
+    function applyReadingPrefs() {
+      const root = document.documentElement;
+      root.style.setProperty('--read-font-size', `${1.5 * readingPrefs.fontScale}rem`);
+      const sp = SPACING_PRESETS[readingPrefs.spacingIndex] || SPACING_PRESETS[1];
+      root.style.setProperty('--read-line-height', String(sp.lh));
+      root.style.setProperty('--read-line-gap', `${sp.gap}px`);
+
+      document.body.classList.toggle('line-stagger', readingPrefs.lineStagger);
+      document.body.classList.toggle('reading-focus', readingPrefs.focusMode);
+
+      document.getElementById('btn-stagger')?.classList.toggle('active', readingPrefs.lineStagger);
+      document.getElementById('btn-focus')?.classList.toggle('active', readingPrefs.focusMode);
+      document.getElementById('btn-spacing').textContent =
+        readingPrefs.spacingIndex === 0 ? 'Esp−' : readingPrefs.spacingIndex === 2 ? 'Esp+' : 'Esp';
+    }
 
     function isMobileLayout() {
       return window.innerWidth <= 1024;
     }
 
     function setOverlayVisible(visible) {
-      const overlay = document.getElementById('nav-overlay');
-      overlay.classList.toggle('visible', visible);
+      document.getElementById('nav-overlay').classList.toggle('visible', visible);
+    }
+
+    function setMobileNavExpanded(expanded) {
+      const btn = document.getElementById('mobile-nav-btn');
+      if (!btn) return;
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.setAttribute('aria-label', expanded ? 'Fechar índice' : 'Abrir índice');
     }
 
     function openMobileNav() {
-      if (!isMobileLayout()) return;
-      const sidebar = document.getElementById('sidebar');
-      sidebar.classList.add('open');
+      if (!isMobileLayout() || document.body.classList.contains('reading-focus')) return;
+      document.getElementById('sidebar').classList.add('open');
       setOverlayVisible(true);
+      setMobileNavExpanded(true);
     }
 
     function closeMobileNav() {
-      const sidebar = document.getElementById('sidebar');
-      sidebar.classList.remove('open');
+      document.getElementById('sidebar').classList.remove('open');
       setOverlayVisible(false);
+      setMobileNavExpanded(false);
     }
 
-    function openBook() {
+    function toggleMobileNav() {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar.classList.contains('open')) closeMobileNav();
+      else openMobileNav();
+    }
+
+    function openBook(startIndex) {
+      const index = typeof startIndex === 'number' ? startIndex : 0;
       document.getElementById('cover').classList.add('hidden');
       document.body.classList.add('book-open');
-      loadChapter(0);
+      loadChapter(index, { skipHash: false });
       if (isMobileLayout()) closeMobileNav();
     }
 
     function toggleNav() {
+      if (document.body.classList.contains('reading-focus') && !isMobileLayout()) return;
       const sidebar = document.getElementById('sidebar');
       if (isMobileLayout()) {
         const nextOpen = !sidebar.classList.contains('open');
@@ -496,62 +857,138 @@
       }
     }
 
-    function loadChapter(index) {
+    function navigateRandom() {
+      if (library.length < 2) return;
+      let next = currentIndex;
+      while (next === currentIndex) {
+        next = Math.floor(Math.random() * library.length);
+      }
+      loadChapter(next);
+    }
+
+    function updateHash(index) {
+      const slug = slugMap[index];
+      const next = `#${slug}`;
+      if (location.hash !== next) {
+        history.replaceState(null, '', next);
+      }
+    }
+
+    function indexFromHash() {
+      const raw = location.hash.replace(/^#/, '').trim();
+      if (!raw) return -1;
+      const bySlug = slugMap.indexOf(raw);
+      if (bySlug >= 0) return bySlug;
+      const n = parseInt(raw, 10);
+      if (!Number.isNaN(n) && n >= 1 && n <= library.length) return n - 1;
+      return -1;
+    }
+
+    function updateProgress(index) {
+      const pct = ((index + 1) / library.length) * 100;
+      document.getElementById('read-progress-bar').style.width = `${pct}%`;
+      const label = document.getElementById('read-progress-label');
+      label.textContent = `Ensaio ${index + 1} de ${library.length}`;
+    }
+
+    function scrollActiveNavIntoView() {
+      const active = document.querySelector('.nav-item.active');
+      active?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    function loadChapter(index, options = {}) {
       const fold = document.getElementById('content-fold');
-      fold.classList.add('changing'); // Transition effect
+      fold.classList.add('changing');
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const delay = prefersReduced ? 0 : 350;
 
       setTimeout(() => {
         currentIndex = index;
         const item = library[index];
+
         document.getElementById('main-title').textContent = item.title;
-        document.getElementById('chapter-label').textContent = `${String(index + 1).padStart(2, '0')}`;
-        
+        document.getElementById('chapter-label').textContent =
+          `Ensaio ${String(index + 1).padStart(2, '0')}`;
+        document.title = `${item.title} · O Códice`;
+
         const content = document.getElementById('content-body');
+        content.classList.remove('body-reveal');
         content.innerHTML = '';
+
+        const stagger = readingPrefs.lineStagger && !prefersReduced;
         item.body.split('\n').forEach((line, i) => {
           const p = document.createElement('p');
           p.className = 'poem-line';
-          p.style.animationDelay = `${i * 0.05}s`;
+          if (stagger) p.style.animationDelay = `${Math.min(i * 0.04, 2)}s`;
           p.textContent = line || '\u00A0';
           content.appendChild(p);
         });
 
-        // Update footer buttons
+        void content.offsetWidth;
+        content.classList.add('body-reveal');
+
         document.getElementById('prev-btn').disabled = index === 0;
         document.getElementById('next-btn').disabled = index === library.length - 1;
 
-        // Update Sidebar Active
         document.querySelectorAll('.nav-item').forEach((el, i) => {
-          el.classList.toggle('active', i === index);
+          const active = i === index;
+          el.classList.toggle('active', active);
+          el.setAttribute('aria-current', active ? 'page' : 'false');
         });
 
+        updateProgress(index);
+        if (!options.skipHash) updateHash(index);
+
+        try {
+          localStorage.setItem(LAST_INDEX_KEY, String(index));
+        } catch { /* ignore */ }
+
+        refreshContinueButton();
         fold.classList.remove('changing');
-        document.getElementById('scroll-area').scrollTo({ top: 0, behavior: 'smooth' });
-      }, 400);
+
+        const scrollArea = document.getElementById('scroll-area');
+        const twoFold = document.getElementById('content-fold');
+        const scrollTarget = document.body.classList.contains('reading-focus') ? twoFold : scrollArea;
+        scrollTarget.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+
+        scrollActiveNavIntoView();
+      }, delay);
     }
 
-    // Keyboard Navigation
-    window.addEventListener('keydown', (e) => {
-      if (!document.body.classList.contains('book-open')) return;
-      if (e.key === "Escape") closeMobileNav();
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") navigate(1);
-      if (e.key === "ArrowLeft" || e.key === "ArrowUp") navigate(-1);
-    });
+    function refreshContinueButton() {
+      const btn = document.getElementById('btn-continue');
+      let idx = -1;
+      try {
+        idx = parseInt(localStorage.getItem(LAST_INDEX_KEY), 10);
+      } catch { /* ignore */ }
+      if (Number.isNaN(idx) || idx <= 0 || idx >= library.length) {
+        btn.hidden = true;
+        return;
+      }
+      btn.hidden = false;
+      btn.textContent = `Continuar: «${library[idx].title}»`;
+      btn.onclick = () => openBook(idx);
+    }
 
-    // Touch Swipe Navigation
-    let touchStartX = 0;
-    document.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX);
-    document.addEventListener('touchend', e => {
-      const touchEndX = e.changedTouches[0].screenX;
-      if (touchStartX - touchEndX > 100) navigate(1); // Swipe Left
-      if (touchStartX - touchEndX < -100) navigate(-1); // Swipe Right
-    });
+    function filterNav(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('.nav-item').forEach((el) => {
+        const title = el.dataset.title || '';
+        const num = el.dataset.num || '';
+        const match = !q || title.includes(q) || num.includes(q);
+        el.hidden = !match;
+      });
+    }
 
     function initNav() {
       const list = document.getElementById('nav-list');
       library.forEach((item, i) => {
         const div = document.createElement('div');
         div.className = 'nav-item';
+        div.setAttribute('role', 'listitem');
+        div.dataset.title = item.title.toLowerCase();
+        div.dataset.num = String(i + 1).padStart(2, '0');
         div.innerHTML = `<span>${String(i + 1).padStart(2, '0')}</span><span>${item.title}</span>`;
         div.onclick = () => {
           loadChapter(i);
@@ -561,15 +998,120 @@
       });
     }
 
-    initNav();
+    function setupReadingToolbar() {
+      document.getElementById('btn-font-down').addEventListener('click', () => {
+        readingPrefs.fontScale = Math.max(0.85, Math.round((readingPrefs.fontScale - 0.05) * 100) / 100);
+        saveReadingPrefs();
+        applyReadingPrefs();
+      });
 
-    window.addEventListener('resize', () => {
-      const sidebar = document.getElementById('sidebar');
-      if (!isMobileLayout()) {
-        setOverlayVisible(false);
-        sidebar.classList.remove('open');
+      document.getElementById('btn-font-up').addEventListener('click', () => {
+        readingPrefs.fontScale = Math.min(1.45, Math.round((readingPrefs.fontScale + 0.05) * 100) / 100);
+        saveReadingPrefs();
+        applyReadingPrefs();
+      });
+
+      document.getElementById('btn-spacing').addEventListener('click', () => {
+        readingPrefs.spacingIndex = (readingPrefs.spacingIndex + 1) % SPACING_PRESETS.length;
+        saveReadingPrefs();
+        applyReadingPrefs();
+      });
+
+      document.getElementById('btn-stagger').addEventListener('click', () => {
+        readingPrefs.lineStagger = !readingPrefs.lineStagger;
+        saveReadingPrefs();
+        applyReadingPrefs();
+        loadChapter(currentIndex, { skipHash: true });
+      });
+
+      document.getElementById('btn-focus').addEventListener('click', () => {
+        readingPrefs.focusMode = !readingPrefs.focusMode;
+        saveReadingPrefs();
+        applyReadingPrefs();
+        closeMobileNav();
+      });
+    }
+
+    function setupSwipeNavigation() {
+      const zones = [
+        document.getElementById('scroll-area'),
+        document.getElementById('fold-title'),
+      ];
+      let startX = 0;
+      let startY = 0;
+
+      zones.forEach((zone) => {
+        zone.addEventListener('touchstart', (e) => {
+          if (!document.body.classList.contains('book-open')) return;
+          startX = e.changedTouches[0].screenX;
+          startY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        zone.addEventListener('touchend', (e) => {
+          if (!document.body.classList.contains('book-open')) return;
+          const dx = startX - e.changedTouches[0].screenX;
+          const dy = startY - e.changedTouches[0].screenY;
+          if (Math.abs(dx) < 72 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+          if (dx > 0) navigate(1);
+          else navigate(-1);
+        }, { passive: true });
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('book-open')) return;
+      const tag = e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'Escape') {
+        if (readingPrefs.focusMode) {
+          readingPrefs.focusMode = false;
+          saveReadingPrefs();
+          applyReadingPrefs();
+        } else {
+          closeMobileNav();
+        }
+      }
+      if (e.key === 'f' && !e.metaKey && !e.ctrlKey) {
+        readingPrefs.focusMode = !readingPrefs.focusMode;
+        saveReadingPrefs();
+        applyReadingPrefs();
+        closeMobileNav();
+      }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+    });
+
+    window.addEventListener('hashchange', () => {
+      const idx = indexFromHash();
+      if (idx >= 0 && document.body.classList.contains('book-open') && idx !== currentIndex) {
+        loadChapter(idx, { skipHash: true });
       }
     });
+
+    window.addEventListener('resize', () => {
+      if (!isMobileLayout()) {
+        setOverlayVisible(false);
+        document.getElementById('sidebar').classList.remove('open');
+      }
+    });
+
+    document.getElementById('btn-start').addEventListener('click', () => openBook(0));
+    document.getElementById('nav-search').addEventListener('input', (e) => filterNav(e.target.value));
+
+    initNav();
+    setupReadingToolbar();
+    setupSwipeNavigation();
+    applyReadingPrefs();
+    refreshContinueButton();
+
+    const hashIndex = indexFromHash();
+    if (hashIndex >= 0) {
+      openBook(hashIndex);
+    } else if (location.search.includes('continuar')) {
+      const last = parseInt(localStorage.getItem(LAST_INDEX_KEY), 10);
+      openBook(Number.isNaN(last) ? 0 : last);
+    }
   </script>
 </body>
 </html>
