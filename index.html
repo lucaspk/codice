@@ -577,32 +577,76 @@
         visibility: hidden;
         pointer-events: none;
       }
+
+      nav.open ~ #nav-overlay ~ main .reading-toolbar,
+      nav.open ~ main .reading-toolbar {
+        display: none !important;
+      }
+
       .two-fold { flex-direction: column; overflow-y: auto; }
       .fold-title {
-        min-height: 32vh;
-        padding: 60px 30px 40px;
+        min-height: 28vh;
+        padding: calc(76px + env(safe-area-inset-top, 0px)) 24px 32px;
         border-right: none;
         border-bottom: 1px solid var(--border);
       }
-      .fold-text { padding: 40px 20px; overflow-y: visible; }
-
-      .reading-toolbar {
-        top: auto !important;
-        bottom: 16px;
-        left: 50%;
-        right: auto;
-        transform: translateX(-50%);
-        justify-content: center;
-        flex-wrap: wrap;
+      .fold-text {
+        padding: 32px 20px calc(32px + env(safe-area-inset-bottom, 0px));
+        overflow-y: visible;
       }
 
-      body.book-open .fold-text {
-        padding-bottom: 100px;
+      .reading-toolbar {
+        top: calc(12px + env(safe-area-inset-top, 0px));
+        bottom: auto !important;
+        left: auto;
+        right: 12px;
+        transform: none;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 4px;
+        padding: 4px;
+        max-width: min(calc(100vw - 72px), 320px);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .reading-toolbar::-webkit-scrollbar { display: none; }
+
+      .tool-btn {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+        font-size: 0.65rem;
+      }
+
+      .mobile-nav-btn {
+        top: calc(12px + env(safe-area-inset-top, 0px));
+        left: 12px;
+      }
+
+      .content-footer {
+        margin-top: 56px;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .nav-links {
+        padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
       }
 
       body.reading-focus .fold-title {
-        padding-top: 48px;
+        padding-top: calc(56px + env(safe-area-inset-top, 0px));
         min-height: auto;
+      }
+
+      body.reading-focus .mobile-nav-btn { display: none !important; }
+
+      body.reading-focus .reading-toolbar {
+        top: calc(12px + env(safe-area-inset-top, 0px));
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        max-width: calc(100vw - 24px);
       }
     }
   </style>
@@ -736,7 +780,10 @@
       { title: "Espera", body: "Combinamos encontro.\nChego.\nSento.\nTic tac.\n30 minutos.\n60 minutos.\n2 horas.\nTic tac.\nPerturbação.\nImpaciência.\nIrritação.\nNada mudou."},
       { title: "Hipocrisia", body: "Jogar.\n\"Você não pode!\"\nAssistir.\n\"Você não pode!\"\nCorrer.\n\"Você não pode!\"\nVocê não pode.\nVocê não pode.\nVocê não pode.\nO que posso?\nObservar.\n\"Eu jogar.\"\n\"Eu assistir.\"\n\"Eu correr.\""},
       { title: "Quase", body: "\"Está quase. Falta pouco.\"\n15 minutos.\n30 minutos.\n1 hora.\n\"Quase terminando.\"\n2 horas.\n3 horas.\nSumiu."},
-      { title: "Limiar", body: "Toc toc toc.\n\"Ah, você. Não é aqui.\"\nToc toc toc.\nPorta abre.\n\"Você?\"\nFecha a porta.\nToc toc toc.\nContato visual.\nFecha a porta.\nToc toc toc.\nToc toc toc.\nNinguém?\nToc toc toc.\nGargalhadas.\nConversas.\nToc toc toc.\nToc…"}
+      { title: "Limiar", body: "Toc toc toc.\n\"Ah, você. Não é aqui.\"\nToc toc toc.\nPorta abre.\n\"Você?\"\nFecha a porta.\nToc toc toc.\nContato visual.\nFecha a porta.\nToc toc toc.\nToc toc toc.\nNinguém?\nToc toc toc.\nGargalhadas.\nConversas.\nToc toc toc.\nToc…"},
+      { title: "Construção", body: "Eu vou morrer!\nEu vou morrer!\nTu também vais.\nQue história é essa?\nAcaso não sabes acerca da tua própria finitude?\nTodos os dias lembra-te que um dia haverás de morrer.\nQuem tu queres que morra?\nConstrói o teu cadáver."},
+      { title: "Contagem", body: "Livro 1: lido.\n21/02.\n\"Parabéns para você… muitos anos de vida.\"\nLivro 2: lido.\n27/02.\nChoro de criança.\nLivro 3: lido.\n04/03.\nGemidos.\nLeituras. Leituras. Leituras.\nLivro 10 000: lido.\n21/02.\n\"Eu os declaro marido e mulher. Pode beijar a noiva.\"\nPauso.\nLavo o rosto.\nOlho-me no espelho.\nNão. Quem é esse?"},
+      { title: "Preparação", body: "\"Vamos a uma festa na sexta!\"\nEntro numa livraria.\nCompro \"como tirar o máximo proveito de uma festa.\"\nComeço a ler.\nHora da festa.\nDesisto.\nNão terminei a leitura.\n\"Não falte! Vamos a um karaokê na terça.\"\nEntro na livraria.\nCompro \"como descobrir sua extensão vocal e cantar bem.\"\nComeço a ler.\nHora do karaokê.\nNão irei.\nNão terminei a leitura.\nPróxima programação.\nLivraria.\nCompra.\nLeitura.\nLeitura.\nLeitura…"}
     ];
 
     const SPACING_PRESETS = [
