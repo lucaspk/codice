@@ -63,6 +63,10 @@ Estilo: Van Gogh · Retrato 3:4 · Fundo e demais elementos em preto e branco ·
 | 38 | Construção | `images/38-construcao.jpg` | construir o próprio cadáver | ocre | aprovada |
 | 39 | Contagem | `images/39-contagem.jpg` | o estranho no espelho | azul | aprovada |
 | 40 | Preparação | `images/40-preparacao.jpg` | livros que impedem a festa | amarelo | aprovada |
+| 41 | Cenários | `images/41-cenarios.jpg` | a fotografia nunca boa o bastante | vermelho | aguardando_aprovacao |
+| 42 | Dinâmica | `images/42-dinamica.jpg` | a ansiedade da dinâmica de grupo | azul | aguardando_aprovacao |
+| 43 | Deslocamento | `images/43-deslocamento.jpg` | o caminho que vira 180° e retorna | ocre | aguardando_aprovacao |
+| 44 | Palavras | `images/44-palavras.jpg` | a foto do gambá (o elogio que ofende) | vermelho | aguardando_aprovacao |
 
 ## Batches
 
@@ -74,5 +78,6 @@ Estilo: Van Gogh · Retrato 3:4 · Fundo e demais elementos em preto e branco ·
 - **Batch 6** (26–30): aprovado
 - **Batch 7** (31–35): aprovado
 - **Batch 8** (36–40): aprovado
+- **Batch 9** (41): gerado — aguardando aprovação
 
-**Concluído:** 40/40 imagens aprovadas.
+**Progresso:** 40 aprovadas · 4 aguardando aprovação (41–44).
