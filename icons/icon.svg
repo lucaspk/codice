@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="O Códice">
+  <rect width="512" height="512" fill="#0a0a0a"/>
+  <ellipse cx="256" cy="385" rx="140" ry="17" fill="#000" opacity="0.55"/>
+  <!-- covers -->
+  <path d="M252 247 L81 167 L68 353 L252 377 Z" fill="#3a3024"/>
+  <path d="M260 247 L431 167 L444 353 L260 377 Z" fill="#3a3024"/>
+  <!-- mid pages -->
+  <path d="M252 259 L96 185 L86 347 L252 367 Z" fill="#c4b08a"/>
+  <path d="M260 259 L416 185 L426 347 L260 367 Z" fill="#d2c09b"/>
+  <!-- top pages -->
+  <path d="M253 273 L111 203 L102 339 L253 357 Z" fill="#efe6d2"/>
+  <path d="M259 273 L401 203 L410 339 L259 357 Z" fill="#f4ecdc"/>
+  <!-- text -->
+  <g stroke="#b4a078" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <line x1="226" y1="253" x2="136" y2="227"/>
+    <line x1="226" y1="275" x2="141" y2="249"/>
+    <line x1="226" y1="297" x2="146" y2="271"/>
+    <line x1="226" y1="317" x2="151" y2="293"/>
+    <line x1="286" y1="253" x2="376" y2="227"/>
+    <line x1="286" y1="275" x2="371" y2="249"/>
+    <line x1="286" y1="297" x2="366" y2="271"/>
+    <line x1="286" y1="317" x2="361" y2="293"/>
+  </g>
+  <!-- spine -->
+  <rect x="240" y="353" width="32" height="28" rx="7" fill="#2a241c"/>
+  <rect x="245" y="357" width="22" height="20" rx="5" fill="#a08250"/>
+  <!-- cadmium seed -->
+  <circle cx="256" cy="175" r="9" fill="#F4C430"/>
+  <circle cx="253" cy="172" r="3" fill="#ffe68c"/>
+</svg>
